@@ -1,0 +1,65 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+  margin: 0;
+}
+
+img,
+video {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:root {
+  --content-max-width: 80rem;
+  --page-gutter: var(--space-4);
+  --section-spacing: var(--space-12);
+}
+
+.site-main {
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+}
+
+.container {
+  inline-size: min(var(--content-max-width), calc(100% - var(--page-gutter) * 2));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-spacing);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: var(--space-8);
+    --section-spacing: var(--space-16);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: var(--space-12);
+    --section-spacing: var(--space-24);
+  }
+}

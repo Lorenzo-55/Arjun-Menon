@@ -32,6 +32,7 @@ textarea {
 
 :root {
   --content-max-width: 80rem;
+  --header-height: 4.5rem;
   --page-gutter: var(--space-4);
   --section-spacing: var(--space-12);
 }
@@ -39,6 +40,7 @@ textarea {
 .site-main {
   min-block-size: 100vh;
   min-block-size: 100svh;
+  padding-block-start: var(--header-height);
 }
 
 .container {

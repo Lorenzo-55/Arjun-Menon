@@ -1,3 +1,9 @@
+import silentValleyCover from '../assets/projects/the-silent-valley.webp'
+import rootsAndResonanceCover from '../assets/projects/roots-and-resonance.webp'
+import mumbaiSoundCollectiveCover from '../assets/projects/mumbai-sound-collective.webp'
+import beyondTheBackwatersCover from '../assets/projects/beyond-the-backwaters.webp'
+import cityOfEchoesCover from '../assets/projects/city-of-echoes.webp'
+import indianSymphonyCover from '../assets/projects/the-indian-symphony.webp'
 import type { PortfolioProject } from '../types/portfolio-project.ts'
 
 export const portfolioProjects: readonly PortfolioProject[] = [
@@ -23,6 +29,10 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       'iZotope RX.',
     ],
     photographyDirection: 'Atmospheric mountains, forests and mist-covered valleys.',
+    image: {
+      src: silentValleyCover,
+      alt: 'Sound recordist overlooking the misty Western Ghats at dawn',
+    },
   },
   {
     id: 'roots-and-resonance',
@@ -46,6 +56,10 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       'Waves audio plugins.',
     ],
     photographyDirection: 'Traditional Indian instruments, studio musicians and warm recording studio lighting.',
+    image: {
+      src: rootsAndResonanceCover,
+      alt: 'Musicians playing sitar and tabla in a warmly lit recording studio',
+    },
   },
   {
     id: 'mumbai-sound-collective',
@@ -69,6 +83,10 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       'Live sound processing equipment.',
     ],
     photographyDirection: 'Large concert stages, professional mixing desks and dramatic performance lighting.',
+    image: {
+      src: mumbaiSoundCollectiveCover,
+      alt: 'View from a mixing desk toward a concert stage lit in amber',
+    },
   },
   {
     id: 'beyond-the-backwaters',
@@ -92,6 +110,10 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       'iZotope RX.',
     ],
     photographyDirection: 'Kerala backwaters, traditional boats and natural landscapes.',
+    image: {
+      src: beyondTheBackwatersCover,
+      alt: 'Traditional wooden boat on the palm-lined Kerala backwaters',
+    },
   },
   {
     id: 'city-of-echoes',
@@ -116,6 +138,10 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       'Waves audio plugins.',
     ],
     photographyDirection: 'Mumbai streets, urban architecture and cinematic nighttime scenes.',
+    image: {
+      src: cityOfEchoesCover,
+      alt: 'Sound recordist with a boom microphone on a rain-darkened Mumbai street',
+    },
   },
   {
     id: 'the-indian-symphony',
@@ -140,5 +166,9 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       'Genelec studio monitors.',
     ],
     photographyDirection: 'Orchestral musicians, concert halls and professional recording environments.',
+    image: {
+      src: indianSymphonyCover,
+      alt: 'Orchestral string players and recording microphones in a concert hall',
+    },
   },
 ]

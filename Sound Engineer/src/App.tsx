@@ -3,6 +3,7 @@ import Statistics from './components/Statistics.tsx'
 import { careerStatistics } from './data/career-statistics.ts'
 import About from './sections/About.tsx'
 import Hero from './sections/Hero.tsx'
+import SelectedWork from './sections/SelectedWork.tsx'
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <Hero />
         <About />
         <Statistics label="Career statistics" items={careerStatistics} />
+        <SelectedWork />
       </main>
     </>
   )

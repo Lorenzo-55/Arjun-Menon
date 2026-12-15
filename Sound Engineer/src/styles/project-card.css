@@ -9,7 +9,6 @@
   background: transparent;
   color: var(--color-text);
   text-align: start;
-  cursor: pointer;
 }
 
 .project-card__cover {
@@ -45,12 +44,16 @@
   font-size: 0.875rem;
 }
 
-.project-card:focus-visible {
+button.project-card {
+  cursor: pointer;
+}
+
+button.project-card:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
 
-.project-card:is(:hover, :focus-visible) .project-card__title {
+button.project-card:is(:hover, :focus-visible) .project-card__title {
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
@@ -60,7 +63,7 @@
     transition: transform var(--transition-standard);
   }
 
-  .project-card:hover .project-card__cover img {
+  button.project-card:hover .project-card__cover img {
     transform: scale(1.035);
   }
 }

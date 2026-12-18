@@ -1,4 +1,4 @@
-export const projectCategories = ['Film', 'Music', 'Documentary', 'Live Sound'] as const
+export const projectCategories = ['Film', 'Music', 'Live Sound', 'Documentary'] as const
 
 export type ProjectCategory = (typeof projectCategories)[number]
 

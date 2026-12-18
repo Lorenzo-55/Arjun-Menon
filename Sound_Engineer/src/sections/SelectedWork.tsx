@@ -1,9 +1,18 @@
+import { useState } from 'react'
 import ProjectCard from '../components/projects/ProjectCard.tsx'
 import Section from '../components/layout/Section.tsx'
 import { portfolioProjects } from '../data/portfolio-projects.ts'
+import { projectCategories, type ProjectCategory } from '../types/portfolio-project.ts'
 import '../styles/selected-work.css'
 
+const filters = ['All', ...projectCategories] as const
+
 export default function SelectedWork() {
+  const [activeFilter, setActiveFilter] = useState<ProjectCategory | 'All'>('All')
+  const projects = activeFilter === 'All'
+    ? portfolioProjects
+    : portfolioProjects.filter((project) => project.category === activeFilter)
+
   return (
     <Section id="work" labelledBy="work-title">
       <div className="selected-work__heading">
@@ -13,8 +22,26 @@ export default function SelectedWork() {
           A selection of projects spanning film, music, documentary and live performance.
         </p>
       </div>
+      <div className="selected-work__filters" role="group" aria-label="Filter projects by category">
+        {filters.map((filter) => (
+          <button
+            key={filter}
+            className="selected-work__filter"
+            type="button"
+            aria-pressed={filter === activeFilter}
+            onClick={() => setActiveFilter(filter)}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+      <p className="selected-work__status" role="status">
+        {projects.length === 0
+          ? 'No projects match this filter.'
+          : `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`}
+      </p>
       <div className="selected-work__grid">
-        {portfolioProjects.map((project) => (
+        {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>

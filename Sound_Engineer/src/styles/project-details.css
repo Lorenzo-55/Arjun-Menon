@@ -1,0 +1,96 @@
+html:has(.project-details[open]) {
+  overflow: hidden;
+}
+
+.project-details {
+  width: min(48rem, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+  --inset: clamp(1rem, 4vw, 2.5rem);
+}
+
+.project-details::backdrop {
+  background: rgb(0 0 0 / 78%);
+}
+
+.project-details__panel {
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.project-details header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--inset);
+  background: var(--color-surface);
+  border-bottom: var(--border-subtle);
+  color: var(--color-accent);
+  font-size: 0.875rem;
+}
+
+.project-details button {
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  background: transparent;
+  border: var(--border-subtle);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-details button:hover,
+.project-details button:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.project-details img {
+  width: 100%;
+  height: auto;
+  max-height: 36dvh;
+  object-fit: cover;
+}
+
+.project-details__body {
+  padding: var(--inset);
+  overflow-wrap: anywhere;
+}
+
+.project-details h2 {
+  margin-bottom: var(--space-2);
+}
+
+.project-details h3 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+
+.project-details__columns {
+  display: grid;
+  column-gap: var(--space-6);
+  margin-top: var(--space-6);
+  border-top: var(--border-subtle);
+}
+
+.project-details ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.project-details li::marker {
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .project-details__columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}

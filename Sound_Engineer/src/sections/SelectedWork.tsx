@@ -1,13 +1,15 @@
 import { useState } from 'react'
+import ProjectDetails from '../components/projects/ProjectDetails.tsx'
 import ProjectCard from '../components/projects/ProjectCard.tsx'
 import Section from '../components/layout/Section.tsx'
 import { portfolioProjects } from '../data/portfolio-projects.ts'
-import { projectCategories, type ProjectCategory } from '../types/portfolio-project.ts'
+import { projectCategories, type PortfolioProject, type ProjectCategory } from '../types/portfolio-project.ts'
 import '../styles/selected-work.css'
 
 const filters = ['All', ...projectCategories] as const
 
 export default function SelectedWork() {
+  const [selected, setSelected] = useState<PortfolioProject | null>(null)
   const [activeFilter, setActiveFilter] = useState<ProjectCategory | 'All'>('All')
   const projects = activeFilter === 'All'
     ? portfolioProjects
@@ -42,9 +44,10 @@ export default function SelectedWork() {
       </p>
       <div className="selected-work__grid">
         {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+          <ProjectCard key={project.id} project={project} onSelect={setSelected} />
         ))}
       </div>
+      {selected && <ProjectDetails project={selected} onDismiss={() => setSelected(null)} />}
     </Section>
   )
 }

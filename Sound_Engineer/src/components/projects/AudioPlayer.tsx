@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import WaveSurfer from 'wavesurfer.js'
 import type { ProjectAudio } from '../../types/portfolio-project.ts'
 import '../../styles/audio-player.css'
 
@@ -8,6 +9,7 @@ function formatTime(seconds: number) {
 
 export default function AudioPlayer({ src, title }: ProjectAudio) {
   const media = useRef<HTMLAudioElement>(null)
+  const waveform = useRef<HTMLDivElement>(null)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
   const [volume, setVolume] = useState(100)
@@ -19,6 +21,31 @@ export default function AudioPlayer({ src, title }: ProjectAudio) {
     const audio = media.current!
     return () => audio.pause()
   }, [])
+
+  useEffect(() => {
+    if (failed) return
+
+    const container = waveform.current!
+    const colors = getComputedStyle(container)
+    const wave = WaveSurfer.create({
+      container,
+      media: media.current!,
+      url: src,
+      height: 72,
+      waveColor: colors.getPropertyValue('--color-text-muted').trim(),
+      progressColor: colors.getPropertyValue('--color-accent').trim(),
+      barWidth: 2,
+      barGap: 2,
+      barMinHeight: 2,
+      normalize: true,
+      dragToSeek: true,
+    })
+
+    // Keep the native seek slider usable if waveform decoding fails.
+    container.hidden = false
+    wave.on('error', () => { container.hidden = true })
+    return () => wave.destroy()
+  }, [src, failed])
 
   async function togglePlayback() {
     const audio = media.current!
@@ -57,6 +84,7 @@ export default function AudioPlayer({ src, title }: ProjectAudio) {
         onTimeUpdate={({ currentTarget }) => setTime(currentTarget.currentTime)}
         onError={() => setFailed(true)}
       />
+      {!failed && <div ref={waveform} className="audio-player__waveform" aria-hidden="true" />}
       {failed ? (
         <p role="alert">
           Audio unavailable.{' '}

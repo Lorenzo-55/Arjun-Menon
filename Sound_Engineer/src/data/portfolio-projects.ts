@@ -9,6 +9,7 @@ import type { PortfolioProject } from '../types/portfolio-project.ts'
 export const portfolioProjects: readonly PortfolioProject[] = [
   {
     id: 'the-silent-valley',
+    audio: { title: 'Mountain mist', src: '/audio/mist-demo.wav' },
     title: 'The Silent Valley',
     year: 2025,
     category: 'Film',
@@ -36,6 +37,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   },
   {
     id: 'roots-and-resonance',
+    audio: { title: 'Plucked strings', src: '/audio/strings-demo.wav' },
     title: 'Roots & Resonance',
     year: 2024,
     category: 'Music',

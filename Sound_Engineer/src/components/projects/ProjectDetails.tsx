@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { PortfolioProject } from '../../types/portfolio-project.ts'
+import AudioPlayer from './AudioPlayer.tsx'
 import '../../styles/project-details.css'
 
 interface ProjectDetailsProps {
@@ -53,7 +54,7 @@ export default function ProjectDetails({ project, onDismiss }: ProjectDetailsPro
               </ul>
             </div>
           </div>
-          {project.audio && <h3>Audio sample &middot; {project.audio.title}</h3>}
+          {project.audio && <AudioPlayer key={project.audio.src} {...project.audio} />}
         </div>
       </div>
     </dialog>

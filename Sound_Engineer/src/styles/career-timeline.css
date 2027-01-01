@@ -1,0 +1,93 @@
+#career {
+  scroll-margin-block-start: var(--header-height);
+}
+
+.career-label {
+  border-block-start: var(--border-subtle);
+  padding-block-start: var(--space-8);
+  margin-block-end: var(--space-4);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.career-timeline {
+  margin: var(--space-8) 0 0 var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.career-position {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-6);
+}
+
+.career-position:not(:last-child) {
+  padding-block-end: var(--space-12);
+}
+
+.career-position:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  height: 100%;
+  border-inline-start: var(--border-subtle);
+}
+
+.career-position::after {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.career-position__dates {
+  color: var(--color-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.career-position h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.career-position__employer {
+  margin-block: var(--space-1) var(--space-4);
+  color: var(--color-accent);
+}
+
+.career-position ul {
+  margin: var(--space-3) 0 0;
+  padding-inline-start: var(--space-4);
+  list-style: disc;
+}
+
+.career-position ul li::marker {
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .career-label {
+    padding-block-start: var(--space-12);
+  }
+
+  .career-timeline {
+    margin-block-start: var(--space-12);
+  }
+
+  .career-position {
+    grid-template-columns: 25% minmax(0, 62ch);
+    padding-inline-start: var(--space-8);
+  }
+}

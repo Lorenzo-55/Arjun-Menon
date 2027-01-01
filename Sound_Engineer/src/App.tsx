@@ -5,6 +5,7 @@ import About from './sections/About.tsx'
 import CareerTimeline from './sections/CareerTimeline.tsx'
 import Hero from './sections/Hero.tsx'
 import SelectedWork from './sections/SelectedWork.tsx'
+import TechnicalExpertise from './sections/TechnicalExpertise.tsx'
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Statistics label="Career statistics" items={careerStatistics} />
         <SelectedWork />
         <CareerTimeline />
+        <TechnicalExpertise />
       </main>
     </>
   )

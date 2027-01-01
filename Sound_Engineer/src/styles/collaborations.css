@@ -1,0 +1,108 @@
+.collaborations-label {
+  border-block-start: var(--border-subtle);
+  padding-block-start: var(--space-8);
+  margin-block-end: var(--space-4);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.collaborations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: var(--space-8) 0 0;
+  padding: 1px;
+  list-style: none;
+  background: var(--color-border);
+}
+
+.collaborations-grid li {
+  container-type: inline-size;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  min-height: clamp(7rem, 15vw, 11rem);
+  background: var(--color-background);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.wordmark {
+  font-size: min(13cqi, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.wordmark-descriptor {
+  font-size: min(5.5cqi, 0.6875rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.wordmark--resonance {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.wordmark--meridian {
+  font-size: min(10cqi, 1.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+}
+
+.wordmark--soundscape {
+  text-transform: lowercase;
+  letter-spacing: -0.065em;
+}
+
+.wordmark--frequency {
+  transform: skewX(-12deg);
+  text-transform: uppercase;
+  font-size: min(12cqi, 1.75rem);
+}
+
+.wordmark--northlight {
+  font: 600 min(11cqi, 1.625rem)/1.1 var(--font-editorial);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wordmark--monsoon {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  text-transform: lowercase;
+  font-size: min(15cqi, 2.25rem);
+}
+
+.wordmark--framehouse {
+  border: 0.1em solid currentColor;
+  padding: 0.15em 0.35em;
+  font-size: min(10cqi, 1.5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+
+.wordmark--eastern {
+  font: 700 min(9cqi, 1.5rem)/1.1 var(--font-editorial);
+  letter-spacing: 0;
+  border-block-end: 1px solid currentColor;
+  padding-block-end: 0.2em;
+}
+
+@media (min-width: 768px) {
+  .collaborations-label {
+    padding-block-start: var(--space-12);
+  }
+
+  .collaborations-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block-start: var(--space-12);
+  }
+}

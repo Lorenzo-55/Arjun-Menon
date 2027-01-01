@@ -3,6 +3,7 @@ import Statistics from './components/Statistics.tsx'
 import { careerStatistics } from './data/career-statistics.ts'
 import About from './sections/About.tsx'
 import CareerTimeline from './sections/CareerTimeline.tsx'
+import Collaborations from './sections/Collaborations.tsx'
 import Hero from './sections/Hero.tsx'
 import SelectedWork from './sections/SelectedWork.tsx'
 import SoftwareAndEquipment from './sections/SoftwareAndEquipment.tsx'
@@ -18,6 +19,7 @@ export default function App() {
         <Statistics label="Career statistics" items={careerStatistics} />
         <SelectedWork />
         <CareerTimeline />
+        <Collaborations />
         <TechnicalExpertise />
         <SoftwareAndEquipment />
       </main>

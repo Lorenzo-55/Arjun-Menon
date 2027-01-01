@@ -5,6 +5,7 @@ import About from './sections/About.tsx'
 import CareerTimeline from './sections/CareerTimeline.tsx'
 import Hero from './sections/Hero.tsx'
 import SelectedWork from './sections/SelectedWork.tsx'
+import SoftwareAndEquipment from './sections/SoftwareAndEquipment.tsx'
 import TechnicalExpertise from './sections/TechnicalExpertise.tsx'
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <SelectedWork />
         <CareerTimeline />
         <TechnicalExpertise />
+        <SoftwareAndEquipment />
       </main>
     </>
   )
